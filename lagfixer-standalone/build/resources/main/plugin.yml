@@ -1,0 +1,6 @@
+name: VigilLagFixer
+version: 1.0.0
+main: de.vigil.lagfixer.VigilLagFixer
+api-version: "26.1"
+folia-supported: true
+description: Standalone Mob AI, entity and redstone limiting for Vigil.

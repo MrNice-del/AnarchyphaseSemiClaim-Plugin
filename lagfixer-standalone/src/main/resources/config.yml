@@ -1,0 +1,125 @@
+# Standalone extraction of the three requested LagFixer modules.
+# Mob/entity actions are scheduled on their owning region on Folia-like servers.
+MobAiReducer:
+  enabled: true
+  worlds:
+    - "*"
+  values:
+    collides: true
+    silent: false
+    async: true
+    force_load: true
+    click_event: true
+    purge_interval: 30
+    ignore_models: true
+    spawn_reasons:
+      - NATURAL
+      - SPAWNER_EGG
+      - SPAWNER
+      - EGG
+      - BREEDING
+      - DISPENSE_EGG
+      - ENDER_PEARL
+      - COMMAND
+    entities:
+      animals: true
+      monsters: true
+      villagers: true
+      tameable: false
+      birds: false
+      others: true
+    list_mode: false
+    list:
+      - WOLF
+      - MOOSHROOM
+      - SNOW_GOLEM
+      - IRON_GOLEM
+      - ENDER_DRAGON
+      - WARDEN
+    pathfinder:
+      keep_dedicated: true
+      list_mode: false
+      list:
+        - AttackableTarget
+        - HurtByTarget
+        - Attack
+        - BowShoot
+        - Swell
+        - Eat
+        - FishSchool
+        - Sit
+        - FollowOwner
+        - Panic
+    animals:
+      tempt:
+        enabled: true
+        range: 6.25
+        speed: 1.25
+        cooldown: 30
+        trigger_both_hands: true
+        event: false
+        teleport: false
+      breed:
+        enabled: true
+        range: 5.0
+        speed: 1.0
+        event: false
+        teleport: false
+
+EntityLimiter:
+  enabled: true
+  worlds:
+    - "*"
+  values:
+    whitelist:
+      - VILLAGER
+      - ZOMBIE_VILLAGER
+      - ENDER_DRAGON
+      - WITHER
+      - WOLF
+      - CAT
+    ignore_models: true
+    creatures: 15
+    items: -1
+    vehicles: 3
+    projectiles: 5
+    reasons:
+      - DEFAULT
+      - EGG
+      - BREEDING
+      - NATURAL
+      - SPAWNER
+      - SPAWNER_EGG
+      - COMMAND
+    overflow_purge:
+      enabled: false
+      interval: 30
+      limit_multiplier: 1.5
+      types:
+        creatures: true
+        items: false
+        vehicles: true
+        projectiles: true
+        named: false
+
+RedstoneLimiter:
+  enabled: true
+  worlds:
+    - "*"
+  values:
+    alerts: true
+    ticks_limit:
+      redstone: 1100
+      piston: 50
+    break_block:
+      redstone: false
+      piston: false
+    piston:
+      push_blacklist:
+        - SAND
+        - RED_SAND
+        - GRAVEL
+    click_cooldown: 1500
+
+messages:
+  redstone-alert: "&cLagFixer limiter: redstone threshold {ticks} exceeded at {location}."

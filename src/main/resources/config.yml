@@ -1,0 +1,134 @@
+# Configuration schema version; SemiClaim uses it for one-time migrations.
+config-version: 18
+
+# Public chat and join or leave announcements are visible within this same-world radius.
+chat:
+  local-radius-blocks: 128
+
+# New chunks cost this many diamonds. The square gap is checked against other owners only.
+# Untrusted players who stay offline in a foreign claim are moved to the surface after this delay.
+claim:
+  # These feature switches can also be changed in the OP-only /admin menu.
+  creation-enabled: true
+  decay-enabled: true
+  cost-diamonds: 4
+  minimum-gap-chunks: 3
+  decay-days: 22
+  logout-resurface-minutes: 120
+  # Limits are counted independently for each player and world. Set to 0 for unlimited.
+  max-chunks-per-world: 350
+  max-regions-per-world: 4
+  # Fallback name color when entering a claim (named color or #RRGGBB).
+  region-title-color: GREEN
+  region-title-colors:
+    owner: GREEN
+    co-owner: LIGHT_PURPLE
+    manager: AQUA
+    trusted: BLUE
+
+# Player-created trade advertisements are contact listings only; no items or money are moved.
+# Listings expire after trade.listing-lifetime-days; currencies are diamond or netherite.
+trade:
+  max-listings-per-player: 30
+  listing-lifetime-days: 14
+
+# All raid times use this zone, including daylight saving time changes.
+raid:
+  # May be toggled at runtime from /admin. OPs can temporarily override the schedule with /raidphase.
+  enabled: true
+  time-zone: Europe/Berlin
+  windows:
+    weekday:
+      start: "20:00"
+      end: "20:30"
+    weekend:
+      start: "19:00"
+      end: "21:00"
+  warning-minutes: [30, 15, 10, 5, 1]
+  occupation:
+    # Extra protection requires occupation before mining or building above protection.minimum-y.
+    chunk-seconds: 45
+    main-chunk-seconds: 120
+    # Progress lost each second that no raider is inside the chunk.
+    decay-per-second: 0.1
+  damage-reduction-seconds: 10
+  alert-chance: 0.25
+  alert-cooldown-seconds: 30
+  break:
+    # Mining Fatigue I while an active raider is inside a foreign claim.
+    claim-fatigue-amplifier: 0
+    base-chance: 0.40
+    wood-chance: 0.55
+    hard-block-chance: 0.32
+    increase-per-failure: 0.20
+    maximum-chance: 1.0
+    above-sea-level-multiplier: 0.65
+  protection:
+    minimum-chunks: 24
+    # Extra occupation protection does not apply below this block height.
+    minimum-y: 50
+    # Activation consumes one DIAMOND or NETHERITE_INGOT per claimed chunk (minimum 24).
+    activation-cost-per-chunk: 1
+    activation-minimum-cost: 24
+
+# TNT may destroy at most this many nearby blocks per explosion. A minecart chain
+# shares one nearby-block limit so a row of carts cannot multiply the blast area.
+# Fire stays disabled by default.
+explosions:
+  tnt-max-blocks: 12
+  tnt-radius: 4.0
+  tnt-minecart-chain-max-blocks: 12
+  tnt-minecart-chain-window-ticks: 200
+fire:
+  spread: false
+  block-damage: false
+
+# A bed sets both the Minecraft respawn point and the player's single /home.
+home:
+  # May be toggled at runtime from /admin.
+  enabled: true
+  warmup-seconds: 30
+  glow-seconds: 2
+
+# 1.2 blocks per tick is 24 blocks per second; the vanilla cap is 0.4.
+minecart:
+  player-max-speed: 1.2
+
+# Horse armor reduces received damage and slightly improves movement speed.
+horse-armor:
+  # May be toggled at runtime from /admin.
+  enabled: true
+  speed-bonus: 0.10
+  damage-reduction:
+    leather: 0.70
+    copper: 0.73
+    iron: 0.75
+    gold: 0.80
+    diamond: 0.85
+    netherite: 0.90
+
+# Combat limits. Spear and explosion damage cannot kill a player in one hit.
+combat:
+  # May be toggled at runtime from /admin.
+  enabled: true
+  tag-seconds: 10
+  mace-disabled: true
+  # Maximum spear damage per player per tick; spear hits cannot kill players.
+  spear-max-damage: 5.0
+  crystal-anchor-max-damage: 2.0
+  explosion-burst-max-damage: 10.0
+  explosion-burst-window-ticks: 1200
+  riptide-cooldown-seconds: 5
+
+# Elytras are disabled by default. Operators can enable equipping and gliding in /admin.
+elytra:
+  enabled: false
+
+# Private Discord raid alerts and /link integration. Configure the Rust bot URL and secret.
+discord:
+  enabled: true
+  # Public HTTPS domain of your Bot-Hosting Rust app, without a trailing slash.
+  api-url: ""
+  # Use the same random secret as SEMI_CLAIM_API_SECRET on the Rust bot.
+  # Prefer SEMICLAIM_DISCORD_API_SECRET as a server environment variable.
+  api-secret: ""

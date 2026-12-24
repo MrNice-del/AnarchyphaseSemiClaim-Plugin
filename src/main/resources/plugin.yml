@@ -1,0 +1,17 @@
+main: ${PACKAGE}.${NAME}
+name: ${NAME}
+version: "${VERSION}"
+api-version: "${MINECRAFT_VERSION}"
+folia-supported: true
+author: SemiClaim
+description: Chunk claims, scheduled raids, and player-run trade listings.
+depend: [WorldEdit, WorldGuard]
+softdepend: [PlaceholderAPI]
+loadbefore: [TAB]
+permissions:
+  semiclaim.use:
+    description: Allows use of SemiClaim commands and menus
+    default: true
+  semiclaim.admin:
+    description: Administrative SemiClaim commands and claim protection bypass
+    default: op
