@@ -1,6 +1,6 @@
 [versions]
 minecraft = "26.1"
-adventure = "4.26.1"
+adventure = "5.2.0"
 # Compile against the lowest supported server API so the same common Bukkit API
 # usage can be checked against each later 26.x server release.
 paper = "26.1.2.build.74-stable"
