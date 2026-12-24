@@ -5,7 +5,7 @@ adventure = "4.26.1"
 # usage can be checked against each later 26.x server release.
 paper = "26.1.2.build.74-stable"
 checkstyle = "14.4.0"
-spotbugs = "6.5.13"
+spotbugs = "6.5.15"
 spotbugs-annotations = "4.10.5"
 findsecbugs = "1.14.0"
 shadow = "9.6.1"
